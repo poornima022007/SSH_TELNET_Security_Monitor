@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Timestamp Gap Analysis - Faculty Requirement{% endblock %}
+{% block page_title %}Compulsory Faculty Requirement: Timestamp Gap Timeline Analysis{% endblock %}
+{% block page_subtitle %}Inter-Arrival Time Formula & Jitter Calculation (&Delta;t = t_curr - t_prev){% endblock %}
+
+{% block content %}
+<!-- Top Controls & Target Selector -->
+<div class="panel-card timeline-header-panel">
+    <div class="selector-row">
+        <div class="selector-info">
+            <span class="badge-faculty">COMPULSORY FACULTY REQUIREMENT</span>
+            <h3>Consecutive Attempt Interval & Jitter Evaluation</h3>
+            <p class="formula-text">Formula: <code>&Delta;t = Current Attempt Timestamp &minus; Previous Attempt Timestamp</code></p>
+        </div>
+        <div class="selector-control">
+            <label for="timeline-ip-select">Target Attacking IP:</label>
+            <select id="timeline-ip-select" class="soc-select">
+                <option value="">Select Attacking IP...</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Timeline Summary Stats Cards -->
+<div class="timeline-stats-grid" id="timeline-stats-container">
+    <div class="t-stat-card">
+        <span class="t-label">TOTAL ATTEMPTS</span>
+        <span class="t-val" id="t-total-attempts">-</span>
+    </div>
+    <div class="t-stat-card">
+        <span class="t-label">EVALUATED INTERVALS</span>
+        <span class="t-val" id="t-intervals">-</span>
+    </div>
+    <div class="t-stat-card cyan-glow">
+        <span class="t-label">MINIMUM GAP (MIN)</span>
+        <span class="t-val cyan-text" id="t-min-gap">-</span>
+    </div>
+    <div class="t-stat-card blue-glow">
+        <span class="t-label">MAXIMUM GAP (MAX)</span>
+        <span class="t-val blue-text" id="t-max-gap">-</span>
+    </div>
+    <div class="t-stat-card yellow-glow">
+        <span class="t-label">AVERAGE GAP (AVG)</span>
+        <span class="t-val yellow-text" id="t-avg-gap">-</span>
+    </div>
+    <div class="t-stat-card red-glow">
+        <span class="t-label">RAPID RETRIES (&le;2s)</span>
+        <span class="t-val red-text" id="t-rapid-cnt">-</span>
+    </div>
+    <div class="t-stat-card purple-glow">
+        <span class="t-label">JITTER STD DEV</span>
+        <span class="t-val purple-text" id="t-std-dev">-</span>
+    </div>
+</div>
+
+<!-- Pattern Verdict Banner -->
+<div id="timeline-pattern-banner" class="pattern-banner" style="display: none;">
+    <span class="pattern-icon">🤖</span>
+    <div class="pattern-text">
+        <strong id="pattern-verdict">UNIFORM MACHINE TIMING</strong>
+        <span id="pattern-desc">Low jitter (&le;1.0s) across consecutive attempts indicates an automated script loop.</span>
+    </div>
+</div>
+
+<!-- Detailed Timeline Table -->
+<div class="panel-card">
+    <div class="panel-title-bar">
+        <h4>Detailed Attempt-by-Attempt Timeline</h4>
+        <span class="sub-pill">&le;2s highlighted in Red</span>
+    </div>
+    <div class="table-responsive">
+        <table class="soc-table" id="timeline-table">
+            <thead>
+                <tr>
+                    <th style="width: 110px;">ATTEMPT #</th>
+                    <th style="width: 200px;">CURRENT TIME</th>
+                    <th style="width: 200px;">PREVIOUS TIME</th>
+                    <th style="width: 140px;">TIME GAP (&Delta;t)</th>
+                    <th>EVALUATION & OBSERVATION</th>
+                </tr>
+            </thead>
+            <tbody id="timeline-tbody">
+                <tr>
+                    <td colspan="5" class="text-center loading-cell">Select an IP address above to compute timestamp timeline.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    const INITIAL_TARGET_IP = "{{ target_ip }}";
+    document.addEventListener("DOMContentLoaded", function() {
+        initTimelinePage(INITIAL_TARGET_IP);
+    });
+</script>
+{% endblock %}

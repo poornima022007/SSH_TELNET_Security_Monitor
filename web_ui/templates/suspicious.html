@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Suspicious Activity & Bot Analysis - SOC{% endblock %}
+{% block page_title %}Suspicious Activity & Automated Bot Detection{% endblock %}
+{% block page_subtitle %}Sliding-Window Failure Aggregation & 4-Vector Heuristic Threat Assessment{% endblock %}
+
+{% block content %}
+<!-- Info Alert Box -->
+<div class="soc-callout">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-body">
+        <h4>Defensive Bot Analysis Methodology</h4>
+        <p>A failed login does not prove malicious intent. Our detection engine evaluates four independent attack indicators: <strong>Rapid Retries (&le;2s)</strong>, <strong>High-Frequency Bursts</strong>, <strong>Uniform Timing Jitter (&le;1.0s)</strong>, and <strong>Multi-Account Spraying</strong>, assigning calibrated confidence ratings to eliminate false positives.</p>
+    </div>
+</div>
+
+<!-- Suspicious Sources Container -->
+<div id="suspicious-container" class="suspicious-grid">
+    <div class="loading-placeholder">Evaluating normalized event stream for suspicious patterns...</div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        initSuspiciousPage();
+    });
+</script>
+{% endblock %}

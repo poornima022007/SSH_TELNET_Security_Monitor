@@ -1,0 +1,47 @@
+================================================================================
+   LINUX-BASED SSH & TELNET SECURITY MONITORING & AUDIT REPORT
+   Course: Linux & Shell Programming (CSET-213) | Bennett University
+================================================================================
+Report Generated   : 2026-11-18 22:09:36
+Report Identifier  : SEC-AUDIT-20261118_220936
+Detection Engine   : Bash Rule-Based Sliding Window & Heuristic Classifier
+Configured Window  : 60 seconds
+Failed Threshold   : 2 attempts
+Rapid Gap Target   : <= 2 seconds
+================================================================================
+
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+Total Events Processed     : 4
+Successful Authentications : 1
+Failed Login Attempts      : 3
+Distinct IP Addresses      : 2
+Target Accounts Analyzed   : 2
+
+2. SUSPICIOUS SOURCE IP BREAKDOWN
+--------------------------------------------------------------------------------
+SOURCE IP        | SERVICE  | FAILS  | RISK LEVEL | WINDOW       | TARGET ACCOUNTS     
+--------------------------------------------------------------------------------
+192.168.1.150    | SSH      | 3      | MEDIUM     | 38s          | admin               
+
+3. FACULTY REQUIREMENT: TIMESTAMP GAP ANALYSIS & BOT HEURISTICS
+--------------------------------------------------------------------------------
+Formula: Delta_t = Current_Attempt_Timestamp - Previous_Attempt_Timestamp
+
+=== Timeline Analysis for Attacking IP: 192.168.1.150 ===
+ATTEMPT    | CURRENT TIME        | PREVIOUS TIME       | GAP        | EVALUATION          
+Att #1     | 2026-11-17 11:00:10 | Start               | 0s         | Baseline Start      
+Att #2     | 2026-11-17 11:00:25 | 2026-11-17 11:00:10 | 15s        | Normal Pace         
+Att #3     | 2026-11-17 11:00:48 | 2026-11-17 11:00:25 | 23s        | Normal Pace         
+  -> Min Gap: 15s | Max Gap: 23s | Avg Gap: 19.00s | Rapid Attempts: 0/2
+
+4. RECOMMENDED DEFENSIVE ACTIONS & HARDENING
+--------------------------------------------------------------------------------
+1. Disable Telnet service daemon (/bin/systemctl stop telnetd / inetd).
+   Telnet transmits plaintext credentials violating basic security postures.
+2. Enforce SSH Public-Key Only Authentication ('PasswordAuthentication no').
+3. Disallow remote root administrative login ('PermitRootLogin no').
+4. Implement firewall rate-limiting or iptables/nftables drop rules for offending IPs.
+5. Restrict management access to authorized bastion hosts or VPN subnets.
+================================================================================
+End of Security Audit Report.

@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Overview - SOC{% endblock %}
+{% block page_title %}Security Operations Center (SOC) Dashboard{% endblock %}
+{% block page_subtitle %}Real-Time Authentication Monitoring, Bot Detection & Timeline Analysis{% endblock %}
+
+{% block content %}
+<!-- 8 Metric Cards Grid -->
+<div class="metrics-grid">
+    <!-- Card 1: Total Events -->
+    <div class="metric-card cyan-glow">
+        <div class="card-icon cyan-bg">📊</div>
+        <div class="card-data">
+            <span class="card-title">TOTAL EVENTS</span>
+            <span class="card-value" id="val-total-events">{{ metrics.total_events }}</span>
+            <span class="card-sub">All parsed log records</span>
+        </div>
+    </div>
+
+    <!-- Card 2: Successful Logins -->
+    <div class="metric-card green-glow">
+        <div class="card-icon green-bg">✅</div>
+        <div class="card-data">
+            <span class="card-title">SUCCESSFUL LOGINS</span>
+            <span class="card-value green-text" id="val-success-events">{{ metrics.successful_logins }}</span>
+            <span class="card-sub">Authenticated sessions</span>
+        </div>
+    </div>
+
+    <!-- Card 3: Failed Logins -->
+    <div class="metric-card red-glow">
+        <div class="card-icon red-bg">❌</div>
+        <div class="card-data">
+            <span class="card-title">FAILED ATTEMPTS</span>
+            <span class="card-value red-text" id="val-failed-events">{{ metrics.failed_logins }}</span>
+            <span class="card-sub">Authentication rejections</span>
+        </div>
+    </div>
+
+    <!-- Card 4: SSH Events -->
+    <div class="metric-card blue-glow">
+        <div class="card-icon blue-bg">🔒</div>
+        <div class="card-data">
+            <span class="card-title">SSH PROTOCOL</span>
+            <span class="card-value blue-text" id="val-ssh-events">{{ metrics.ssh_events }}</span>
+            <span class="card-sub">Port 22 encrypted sessions</span>
+        </div>
+    </div>
+
+    <!-- Card 5: Telnet Events -->
+    <div class="metric-card yellow-glow">
+        <div class="card-icon yellow-bg">⚠️</div>
+        <div class="card-data">
+            <span class="card-title">TELNET PROTOCOL</span>
+            <span class="card-value yellow-text" id="val-telnet-events">{{ metrics.telnet_events }}</span>
+            <span class="card-sub">Port 23 plaintext logins</span>
+        </div>
+    </div>
+
+    <!-- Card 6: Unique IPs -->
+    <div class="metric-card purple-glow">
+        <div class="card-icon purple-bg">🌐</div>
+        <div class="card-data">
+            <span class="card-title">SOURCE IPS</span>
+            <span class="card-value" id="val-unique-ips">{{ metrics.unique_ips }}</span>
+            <span class="card-sub">Distinct client addresses</span>
+        </div>
+    </div>
+
+    <!-- Card 7: Suspicious IPs -->
+    <div class="metric-card orange-glow">
+        <div class="card-icon orange-bg">🚨</div>
+        <div class="card-data">
+            <span class="card-title">SUSPICIOUS IPS</span>
+            <span class="card-value orange-text" id="val-suspicious-ips">{{ metrics.suspicious_ips }}</span>
+            <span class="card-sub">Exceeding &ge; 2 failures</span>
+        </div>
+    </div>
+
+    <!-- Card 8: High Risk Events -->
+    <div class="metric-card crimson-glow">
+        <div class="card-icon crimson-bg">🛑</div>
+        <div class="card-data">
+            <span class="card-title">HIGH-RISK THREATS</span>
+            <span class="card-value red-text" id="val-high-risk">{{ metrics.high_risk_count }}</span>
+            <span class="card-sub">Automated / brute-force</span>
+        </div>
+    </div>
+</div>
+
+<!-- 6 Interactive Visual Charts Grid -->
+<div class="charts-grid">
+    <!-- Chart 1: Success vs. Failed Authentication -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3>Authentication Status Breakdown</h3>
+            <span class="chart-badge">Success vs. Failure</span>
+        </div>
+        <div class="chart-body">
+            <canvas id="chart-status"></canvas>
+        </div>
+    </div>
+
+    <!-- Chart 2: Protocol Breakdown -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3>Protocol Distribution</h3>
+            <span class="chart-badge">SSH vs. Telnet</span>
+        </div>
+        <div class="chart-body">
+            <canvas id="chart-service"></canvas>
+        </div>
+    </div>
+
+    <!-- Chart 3: Risk Classification Distribution -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3>Threat Risk Tier Breakdown</h3>
+            <span class="chart-badge">High / Med / Low</span>
+        </div>
+        <div class="chart-body">
+            <canvas id="chart-risk"></canvas>
+        </div>
+    </div>
+
+    <!-- Chart 4: Attempts Over Time -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3>Authentication Traffic Over Time</h3>
+            <span class="chart-badge">Event Sequence</span>
+        </div>
+        <div class="chart-body">
+            <canvas id="chart-timeline"></canvas>
+        </div>
+    </div>
+
+    <!-- Chart 5: Top Attacking Source IPs -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3>Top Attacking Source IPs</h3>
+            <span class="chart-badge">Failure Volume</span>
+        </div>
+        <div class="chart-body">
+            <canvas id="chart-top-ips"></canvas>
+        </div>
+    </div>
+
+    <!-- Chart 6: Most Targeted Usernames -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3>Most Targeted Usernames</h3>
+            <span class="chart-badge">Credential Targets</span>
+        </div>
+        <div class="chart-body">
+            <canvas id="chart-top-users"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Live Incident Alert Banner -->
+<div class="soc-section" id="recent-alerts-section">
+    <div class="section-header">
+        <h2>🚨 Priority Threat Advisories & Detected Sources</h2>
+        <a href="{{ url_for('suspicious') }}" class="section-link">View Full Bot Analysis &rarr;</a>
+    </div>
+    <div id="dashboard-alerts-container" class="alerts-feed">
+        <div class="loading-placeholder">Loading real-time security alerts...</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        initDashboardOverview();
+    });
+</script>
+{% endblock %}

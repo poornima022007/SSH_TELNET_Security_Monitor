@@ -1,0 +1,13 @@
+# ==============================================================================
+# Sample Log: Legitimate / Normal SSH Authentication Events
+# Demonstrates valid user sessions, SSH key auth, and benign typo recovery.
+# ==============================================================================
+2026-11-17 10:00:01 kali sshd[2101]: Connection from 192.168.1.50 port 51020 on 192.168.1.10 port 22
+2026-11-17 10:00:03 kali sshd[2101]: Accepted password for deepa from 192.168.1.50 port 51020 ssh2
+2026-11-17 10:00:05 kali sshd[2101]: pam_unix(sshd:session): session opened for user deepa by (uid=0)
+2026-11-17 10:15:22 kali sshd[2150]: Connection from 192.168.1.52 port 49821 on 192.168.1.10 port 22
+2026-11-17 10:15:24 kali sshd[2150]: Accepted publickey for kali from 192.168.1.52 port 49821 ssh2: RSA SHA256:abcd1234efgh5678
+2026-11-17 10:15:25 kali sshd[2150]: pam_unix(sshd:session): session opened for user kali by (uid=0)
+2026-11-17 10:30:10 kali sshd[2201]: Failed password for student from 192.168.1.65 port 55110 ssh2
+2026-11-17 10:30:28 kali sshd[2201]: Accepted password for student from 192.168.1.65 port 55110 ssh2
+2026-11-17 10:45:00 kali sshd[2101]: pam_unix(sshd:session): session closed for user deepa

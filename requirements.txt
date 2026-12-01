@@ -1,0 +1,4 @@
+# Linux-Based SSH & Telnet Security Monitoring System
+# Web Operations Center (SOC) Dependencies
+Flask>=3.0.0
+Werkzeug>=3.0.0

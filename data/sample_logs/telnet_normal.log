@@ -1,0 +1,8 @@
+# ==============================================================================
+# Sample Log: Legitimate Telnet Session (Debian / Kali Linux PAM format)
+# Demonstrates normal telnet session initialization and authenticated login.
+# ==============================================================================
+2026-11-17 13:00:10 kali in.telnetd[5010]: connect from 192.168.1.60
+2026-11-17 13:00:15 kali login[5011]: Accepted login for user student from 192.168.1.60
+2026-11-17 13:00:16 kali login[5011]: LOGIN ON pts/0 BY student FROM 192.168.1.60
+2026-11-17 13:20:00 kali login[5011]: pam_unix(login:session): session closed for user student

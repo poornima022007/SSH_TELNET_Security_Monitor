@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Risk Classification - SOC{% endblock %}
+{% block page_title %}Security Threat Risk Classification & Threat Matrix{% endblock %}
+{% block page_subtitle %}Three-Tier Risk Scoring Engine with Explainable Algorithmic Rationale{% endblock %}
+
+{% block content %}
+<!-- Risk Tiers Explanation Grid -->
+<div class="risk-tiers-overview">
+    <!-- High Risk Card -->
+    <div class="tier-card tier-high">
+        <div class="tier-badge">HIGH RISK</div>
+        <p class="tier-criteria">&ge; 6 failed attempts, rapid retries (&le; 2s), or high bot confidence.</p>
+        <div class="tier-action"><strong>Recommended Action:</strong> Immediate IP firewall block, inspect SSH key authentication, disable Telnet.</div>
+    </div>
+
+    <!-- Medium Risk Card -->
+    <div class="tier-card tier-med">
+        <div class="tier-badge">MEDIUM RISK</div>
+        <p class="tier-criteria">3 to 5 failed attempts, moderate pacing (3-10s), or 2 accounts tested.</p>
+        <div class="tier-action"><strong>Recommended Action:</strong> Increase rate limiting, monitor for escalation, verify account legitimacy.</div>
+    </div>
+
+    <!-- Low Risk Card -->
+    <div class="tier-card tier-low">
+        <div class="tier-badge">LOW RISK</div>
+        <p class="tier-criteria">1 to 2 failed attempts, slow manual pacing (&gt; 10s), single account.</p>
+        <div class="tier-action"><strong>Recommended Action:</strong> Routine logging; consistent with benign human typo or transient client error.</div>
+    </div>
+</div>
+
+<!-- Active Risk Assessment Table -->
+<div class="panel-card">
+    <div class="panel-title-bar">
+        <h4>Source IP Threat Risk Classifications</h4>
+        <span class="sub-pill">Live Scored from Normalized Events</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="soc-table" id="risk-table">
+            <thead>
+                <tr>
+                    <th style="width: 160px;">SOURCE IP</th>
+                    <th style="width: 130px;">RISK TIER</th>
+                    <th style="width: 100px;">THREAT SCORE</th>
+                    <th style="width: 90px;">FAILS</th>
+                    <th style="width: 220px;">TARGETED ACCOUNTS</th>
+                    <th>CLASSIFICATION RATIONALE</th>
+                </tr>
+            </thead>
+            <tbody id="risk-tbody">
+                <tr>
+                    <td colspan="6" class="text-center loading-cell">Computing risk matrices...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Defensive Hardening Guidelines -->
+<div class="panel-card">
+    <div class="panel-title-bar">
+        <h4>Recommended Defensive Countermeasures & Lab Hardening</h4>
+    </div>
+    <div class="hardening-list">
+        <div class="hardening-item">
+            <span class="hard-num">1</span>
+            <div class="hard-info">
+                <h5>Decommission Unencrypted Telnet Daemon</h5>
+                <p>Telnet (port 23) transmits passwords in plaintext across the network. Terminate the service via <code>sudo systemctl stop telnetd && sudo systemctl disable telnetd</code>.</p>
+            </div>
+        </div>
+        <div class="hardening-item">
+            <span class="hard-num">2</span>
+            <div class="hard-info">
+                <h5>Enforce SSH Key-Based Authentication Only</h5>
+                <p>Prevent brute-force password guessing by editing <code>/etc/ssh/sshd_config</code> and setting <code>PasswordAuthentication no</code>.</p>
+            </div>
+        </div>
+        <div class="hardening-item">
+            <span class="hard-num">3</span>
+            <div class="hard-info">
+                <h5>Disallow Remote Root Login</h5>
+                <p>Set <code>PermitRootLogin no</code> in <code>/etc/ssh/sshd_config</code> so administrative accounts cannot be directly attacked over the network.</p>
+            </div>
+        </div>
+        <div class="hardening-item">
+            <span class="hard-num">4</span>
+            <div class="hard-info">
+                <h5>Apply Linux Firewall Drop Rules</h5>
+                <p>Block offending high-risk IPs using UFW or iptables: <code>sudo ufw deny from &lt;IP&gt; to any port 22</code>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        initRiskPage();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Live Event Monitoring - SOC{% endblock %}
+{% block page_title %}Real-Time Authentication Event Stream{% endblock %}
+{% block page_subtitle %}Normalized Ingestion Feed with Multi-Dimensional Search & Filtering{% endblock %}
+
+{% block content %}
+<div class="panel-card">
+    <!-- Filter Controls Bar -->
+    <div class="filter-toolbar">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="filter-search" placeholder="Search IP, username, service, or event details..." autocomplete="off">
+        </div>
+
+        <div class="filter-dropdowns">
+            <div class="filter-group">
+                <label for="filter-service">Protocol</label>
+                <select id="filter-service">
+                    <option value="">All Services</option>
+                    <option value="SSH">SSH Only</option>
+                    <option value="TELNET">Telnet Only</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-status">Auth Status</label>
+                <select id="filter-status">
+                    <option value="">All Statuses</option>
+                    <option value="SUCCESS">Success Only</option>
+                    <option value="FAILED">Failed Only</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-risk">Risk Level</label>
+                <select id="filter-risk">
+                    <option value="">All Risk Tiers</option>
+                    <option value="HIGH">High Risk</option>
+                    <option value="MEDIUM">Medium Risk</option>
+                    <option value="LOW">Low Risk</option>
+                </select>
+            </div>
+
+            <div class="filter-group filter-actions">
+                <label>&nbsp;</label>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-filters">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Counters & Info -->
+    <div class="table-info-bar">
+        <span class="info-text">Showing <strong id="displayed-count">0</strong> of <strong id="total-count">{{ metrics.total_events }}</strong> recorded events</span>
+        <div class="legend-pills">
+            <span class="pill pill-success">SUCCESS</span>
+            <span class="pill pill-danger">FAILED</span>
+            <span class="pill pill-high">HIGH RISK</span>
+            <span class="pill pill-med">MED RISK</span>
+            <span class="pill pill-low">LOW RISK</span>
+        </div>
+    </div>
+
+    <!-- Events Table -->
+    <div class="table-responsive">
+        <table class="soc-table" id="events-table">
+            <thead>
+                <tr>
+                    <th style="width: 170px;">TIMESTAMP</th>
+                    <th style="width: 90px;">SERVICE</th>
+                    <th style="width: 130px;">USERNAME</th>
+                    <th style="width: 140px;">SOURCE IP</th>
+                    <th style="width: 80px;">PORT</th>
+                    <th style="width: 110px;">AUTH STATUS</th>
+                    <th style="width: 110px;">RISK TIER</th>
+                    <th>EVENT DETAILS</th>
+                </tr>
+            </thead>
+            <tbody id="events-tbody">
+                <tr>
+                    <td colspan="8" class="text-center loading-cell">Loading authentication stream...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        initMonitoringPage();
+    });
+</script>
+{% endblock %}

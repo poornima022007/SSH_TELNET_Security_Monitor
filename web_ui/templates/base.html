@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SOC Security Dashboard{% endblock %} | Linux SSH & Telnet Monitor</title>
+    <!-- Dark Cyber Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Chart.js (Bundled Local Offline) -->
+    <script src="{{ url_for('static', filename='js/chart.min.js') }}"></script>
+</head>
+<body class="soc-body">
+    <!-- Main App Container -->
+    <div class="soc-container">
+        <!-- Sidebar Navigation -->
+        <aside class="soc-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-badge">
+                    <span class="shield-icon">🛡️</span>
+                    <div class="brand-info">
+                        <h2>DEFENSE-SOC</h2>
+                        <span class="brand-sub">SSH & Telnet Monitor</span>
+                    </div>
+                </div>
+                <div class="academic-tag">
+                    <span>Bennett University • CSET-213</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('index') }}" class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard Overview</span>
+                </a>
+                <a href="{{ url_for('monitoring') }}" class="nav-item {% if active_page == 'monitoring' %}active{% endif %}">
+                    <span class="nav-icon">📡</span>
+                    <span class="nav-text">Live Monitoring</span>
+                    <span class="nav-badge live-badge" id="sidebar-total-badge">{{ metrics.total_events if metrics else '0' }}</span>
+                </a>
+                <a href="{{ url_for('suspicious') }}" class="nav-item {% if active_page == 'suspicious' %}active{% endif %}">
+                    <span class="nav-icon">🚨</span>
+                    <span class="nav-text">Suspicious & Bots</span>
+                    {% if metrics and metrics.suspicious_ips > 0 %}
+                    <span class="nav-badge alert-badge">{{ metrics.suspicious_ips }}</span>
+                    {% endif %}
+                </a>
+                <a href="{{ url_for('timeline') }}" class="nav-item {% if active_page == 'timeline' %}active{% endif %}">
+                    <span class="nav-icon">⏱️</span>
+                    <span class="nav-text">Timestamp Timeline</span>
+                    <span class="nav-tag">Faculty Req</span>
+                </a>
+                <a href="{{ url_for('risk') }}" class="nav-item {% if active_page == 'risk' %}active{% endif %}">
+                    <span class="nav-icon">⚠️</span>
+                    <span class="nav-text">Risk Classification</span>
+                </a>
+                <a href="{{ url_for('reports') }}" class="nav-item {% if active_page == 'reports' %}active{% endif %}">
+                    <span class="nav-icon">📑</span>
+                    <span class="nav-text">Audit Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="engine-status">
+                    <span class="status-dot pulsing"></span>
+                    <div class="status-info">
+                        <span class="status-label">DETECTION ENGINE</span>
+                        <span class="status-val">Bash / Sliding Window</span>
+                    </div>
+                </div>
+                <div class="threshold-pill">
+                    <span>Window: 60s • Thr: &ge;2 fails</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="soc-main">
+            <!-- Top Header Navigation -->
+            <header class="soc-header">
+                <div class="header-left">
+                    <h1 class="page-title">{% block page_title %}Security Operations Center{% endblock %}</h1>
+                    <span class="page-subtitle">{% block page_subtitle %}Live Authentication Threat Analysis & Jitter Timeline{% endblock %}</span>
+                </div>
+                <div class="header-right">
+                    <!-- Quick Action Controls -->
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-secondary" id="btn-refresh" title="Reload event database from disk">
+                            <span class="btn-icon">🔄</span> Refresh
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="btn-parse-samples" title="Run Bash parser over all sample logs">
+                            <span class="btn-icon">📥</span> Ingest Samples
+                        </button>
+                        <button type="button" class="btn btn-warning" id="btn-run-tests" title="Run 15-test automated verification suite">
+                            <span class="btn-icon">🧪</span> Run Tests
+                        </button>
+                        <button type="button" class="btn btn-primary" id="btn-gen-report" title="Generate timestamped TXT and CSV audit reports">
+                            <span class="btn-icon">📝</span> Generate Report
+                        </button>
+                        <a href="/api/actions/export-csv" class="btn btn-success" title="Export events to CSV" download>
+                            <span class="btn-icon">💾</span> Export CSV
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Block -->
+            <div class="soc-content">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <!-- Generic Modal for Console Logs / Report Viewer -->
+    <div class="soc-modal-backdrop" id="soc-modal" style="display: none;">
+        <div class="soc-modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">System Output</h3>
+                <button type="button" class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <pre id="modal-content" class="console-box"></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toasts -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    {% block page_scripts %}{% endblock %}
+</body>
+</html>

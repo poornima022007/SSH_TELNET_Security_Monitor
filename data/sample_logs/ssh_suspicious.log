@@ -1,0 +1,8 @@
+# ==============================================================================
+# Sample Log: Suspicious SSH Attempts (Moderate / Human Pacing)
+# Demonstrates 3 failed attempts (meets threshold >= 2) with slow, human intervals.
+# ==============================================================================
+2026-11-17 11:00:10 kali sshd[3010]: Failed password for admin from 192.168.1.150 port 44100 ssh2
+2026-11-17 11:00:25 kali sshd[3010]: Failed password for admin from 192.168.1.150 port 44102 ssh2
+2026-11-17 11:00:48 kali sshd[3010]: Failed password for admin from 192.168.1.150 port 44104 ssh2
+2026-11-17 11:05:00 kali sshd[3025]: Accepted password for developer from 192.168.1.50 port 48900 ssh2

@@ -1,0 +1,72 @@
+================================================================================
+   LINUX-BASED SSH & TELNET SECURITY MONITORING & AUDIT REPORT
+   Course: Linux & Shell Programming (CSET-213) | Bennett University
+================================================================================
+Report Generated   : 2026-11-17 22:24:07
+Report Identifier  : SEC-AUDIT-20261117_222407
+Detection Engine   : Bash Rule-Based Sliding Window & Heuristic Classifier
+Configured Window  : 60 seconds
+Failed Threshold   : 2 attempts
+Rapid Gap Target   : <= 2 seconds
+================================================================================
+
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+Total Events Processed     : 25
+Successful Authentications : 6
+Failed Login Attempts      : 19
+Distinct IP Addresses      : 7
+Target Accounts Analyzed   : 11
+
+2. SUSPICIOUS SOURCE IP BREAKDOWN
+--------------------------------------------------------------------------------
+SOURCE IP        | SERVICE  | FAILS  | RISK LEVEL | WINDOW       | TARGET ACCOUNTS     
+--------------------------------------------------------------------------------
+10.0.2.88        | SSH      | 10     | HIGH       | 11s          | admin,deploy,gue... 
+192.168.1.150    | SSH      | 3      | MEDIUM     | 38s          | admin               
+192.168.1.200    | TELNET   | 5      | HIGH       | 9s           | admin,guest,root    
+
+3. FACULTY REQUIREMENT: TIMESTAMP GAP ANALYSIS & BOT HEURISTICS
+--------------------------------------------------------------------------------
+Formula: Delta_t = Current_Attempt_Timestamp - Previous_Attempt_Timestamp
+
+=== Timeline Analysis for Attacking IP: 10.0.2.88 ===
+ATTEMPT    | CURRENT TIME        | PREVIOUS TIME       | GAP        | EVALUATION          
+Att #1     | 2026-11-17 12:00:00 | Start               | 0s         | Baseline Start      
+Att #2     | 2026-11-17 12:00:01 | 2026-11-17 12:00:00 | 1s         | RAPID RETRY (<=2s)  
+Att #3     | 2026-11-17 12:00:02 | 2026-11-17 12:00:01 | 1s         | RAPID RETRY (<=2s)  
+Att #4     | 2026-11-17 12:00:03 | 2026-11-17 12:00:02 | 1s         | RAPID RETRY (<=2s)  
+Att #5     | 2026-11-17 12:00:04 | 2026-11-17 12:00:03 | 1s         | RAPID RETRY (<=2s)  
+Att #6     | 2026-11-17 12:00:05 | 2026-11-17 12:00:04 | 1s         | RAPID RETRY (<=2s)  
+Att #7     | 2026-11-17 12:00:07 | 2026-11-17 12:00:05 | 2s         | RAPID RETRY (<=2s)  
+Att #8     | 2026-11-17 12:00:08 | 2026-11-17 12:00:07 | 1s         | RAPID RETRY (<=2s)  
+Att #9     | 2026-11-17 12:00:09 | 2026-11-17 12:00:08 | 1s         | RAPID RETRY (<=2s)  
+Att #10    | 2026-11-17 12:00:11 | 2026-11-17 12:00:09 | 2s         | RAPID RETRY (<=2s)  
+  -> Min Gap: 1s | Max Gap: 2s | Avg Gap: 1.22s | Rapid Attempts: 9/9
+
+=== Timeline Analysis for Attacking IP: 192.168.1.150 ===
+ATTEMPT    | CURRENT TIME        | PREVIOUS TIME       | GAP        | EVALUATION          
+Att #1     | 2026-11-17 11:00:10 | Start               | 0s         | Baseline Start      
+Att #2     | 2026-11-17 11:00:25 | 2026-11-17 11:00:10 | 15s        | Normal Pace         
+Att #3     | 2026-11-17 11:00:48 | 2026-11-17 11:00:25 | 23s        | Normal Pace         
+  -> Min Gap: 15s | Max Gap: 23s | Avg Gap: 19.00s | Rapid Attempts: 0/2
+
+=== Timeline Analysis for Attacking IP: 192.168.1.200 ===
+ATTEMPT    | CURRENT TIME        | PREVIOUS TIME       | GAP        | EVALUATION          
+Att #1     | 2026-11-17 14:00:02 | Start               | 0s         | Baseline Start      
+Att #2     | 2026-11-17 14:00:04 | 2026-11-17 14:00:02 | 2s         | RAPID RETRY (<=2s)  
+Att #3     | 2026-11-17 14:00:06 | 2026-11-17 14:00:04 | 2s         | RAPID RETRY (<=2s)  
+Att #4     | 2026-11-17 14:00:08 | 2026-11-17 14:00:06 | 2s         | RAPID RETRY (<=2s)  
+Att #5     | 2026-11-17 14:00:11 | 2026-11-17 14:00:08 | 3s         | Normal Pace         
+  -> Min Gap: 2s | Max Gap: 3s | Avg Gap: 2.25s | Rapid Attempts: 3/4
+
+4. RECOMMENDED DEFENSIVE ACTIONS & HARDENING
+--------------------------------------------------------------------------------
+1. Disable Telnet service daemon (/bin/systemctl stop telnetd / inetd).
+   Telnet transmits plaintext credentials violating basic security postures.
+2. Enforce SSH Public-Key Only Authentication ('PasswordAuthentication no').
+3. Disallow remote root administrative login ('PermitRootLogin no').
+4. Implement firewall rate-limiting or iptables/nftables drop rules for offending IPs.
+5. Restrict management access to authorized bastion hosts or VPN subnets.
+================================================================================
+End of Security Audit Report.

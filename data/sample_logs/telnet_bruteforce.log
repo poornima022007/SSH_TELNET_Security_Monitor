@@ -1,0 +1,10 @@
+# ==============================================================================
+# Sample Log: Telnet Brute-Force & Unauthorized Root Infiltration
+# Demonstrates root login refusal and multiple PAM failures over unencrypted Telnet.
+# ==============================================================================
+2026-11-17 14:00:00 kali in.telnetd[6001]: connect from 192.168.1.200
+2026-11-17 14:00:02 kali login[6002]: ROOT LOGIN REFUSED FROM 192.168.1.200
+2026-11-17 14:00:04 kali login[6002]: pam_unix(login:auth): authentication failure; logname= uid=0 euid=0 tty=pts/1 ruser= rhost=192.168.1.200 user=root
+2026-11-17 14:00:06 kali login[6003]: FAILED LOGIN 1 FROM 192.168.1.200 FOR admin, Authentication failure
+2026-11-17 14:00:08 kali login[6004]: FAILED LOGIN 1 FROM 192.168.1.200 FOR guest, Authentication failure
+2026-11-17 14:00:11 kali login[6005]: pam_unix(login:auth): authentication failure; logname= uid=0 euid=0 tty=pts/1 ruser= rhost=192.168.1.200 user=root

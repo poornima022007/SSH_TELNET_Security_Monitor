@@ -1,0 +1,13 @@
+# ==============================================================================
+# Sample Log: Malformed, Corrupted, and Edge Case Log Entries
+# Tests parser robustness, error handling, and crash prevention.
+# ==============================================================================
+
+2026-11-17 15:00:01 kali CRON[7001]: (root) CMD (/usr/local/bin/backup.sh)
+2026-11-17 15:00:02 kali kernel: [ 1234.567890] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+GARBAGE DATA WITHOUT ANY TIMESTAMP OR VALID FORMAT
+2026-11-17 15:00:03 kali sshd[7002]: Failed password for user without IP
+2026-11-17 15:00:04 kali sshd[7003]: Failed password for root from 999.999.999.999 port 99999 ssh2
+2026-11-17 15:00:05 kali login[7004]: Invalid telnet line with corrupted fields
+### Comment line that should be completely skipped
+2026-11-17 15:00:06 kali sshd[7005]: 
